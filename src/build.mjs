@@ -1,5 +1,6 @@
 // Static site generator for the AvtoStop redesign.
 //   node src/build.mjs   → writes HTML into ./site
+import { structurize } from './structure.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, readJSON, setPage, ctx, u, asset, esc, attr, img, imgUrl, hasImg, icon, fmtPrice, fmtNum, priceNum, minPrice, fixName, sentence, fmtDate, strip, clip, rewriteLinks } from './lib.mjs';
@@ -304,7 +305,7 @@ function homePage() {
       <p class="eyebrow"><span class="slashes"></span>Чому АвтоСтоп</p>
       <h2 id="why-h">Надійний партнер для тисяч водіїв Києва</h2>
       <blockquote class="quote">${esc(D.company.slogan)}</blockquote>
-      <p class="muted">Комфортна зона очікування з кавою та Wi-Fi, зручна парковка. Ви можете обговорити будь-які питання безпосередньо з керівником компанії.</p>
+      <ul class="amen">${[['chat', 'Кава і Wi-Fi у зоні очікування'], ['pin', 'Зручна парковка'], ['phone', 'Прямий зв’язок з керівником']].map(([i, t]) => `<li>${icon(i)}${t}</li>`).join('')}</ul>
       <div class="brands" aria-label="Обладнання">${['Andrmax', 'Launch', 'Hofmann', 'Trommelberg', 'Autel', 'Tesla Toolbox 3'].map((b) => `<span>${b}</span>`).join('')}</div>
     </div>
     <ol class="blist">${D.benefits.map((b, i) => `<li class="${reveal(i % 3)}"><div><h3>${esc(b.title)}</h3><p>${esc(b.text)}</p></div></li>`).join('')}</ol>
@@ -336,7 +337,6 @@ function homePage() {
     <div class="${reveal(1)}">
       <p class="eyebrow"><span class="slashes"></span>Tesla Service · Жуляни</p>
       <h2 id="tesla-h">Сервіс і ремонт Tesla Model 3 / Y</h2>
-      <p class="muted">Понад 8 років тому ми починали з доставки Tesla з аукціонів США, згодом почали виконувати ремонт і адаптацію на власному автосервісі. Кузовний ремонт — на весь модельний ряд Tesla.</p>
       <ul class="checks">
         <li>Діагностика ліцензійним сканером Tesla Toolbox 3</li>
         <li>Ремонт батареї: заміна і балансування модулів</li>
@@ -360,7 +360,7 @@ function homePage() {
     <div class="${reveal()}">
       <p class="eyebrow"><span class="slashes"></span>Корпоративним клієнтам</p>
       <h2 id="corp-h">Обслуговування автопарків і бізнесу</h2>
-      <p class="muted">${esc(D.corporate.lead)}</p>
+      <p class="stat-inline"><b>10+</b><span>компаній уже стали нашими партнерами</span></p>
       <ul class="checks">${D.corporate.services.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
       <div class="btn-row"><a class="btn btn--dark" href="${u('korporatyvnym-klientam')}">Умови для компаній ${icon('arrow', 'ico--arrow')}</a><button class="btn btn--ghost" type="button" data-call>Обговорити співпрацю</button></div>
     </div>
@@ -370,23 +370,7 @@ function homePage() {
 
 ${branchesSection()}
 ${faqSection()}
-${ctaBand()}
-
-<section class="section--tight light" aria-labelledby="seo-h">
-  <div class="container">
-    <div class="prose" data-collapsible>
-      <h2 id="seo-h">СТО АвтоСтоп, м. Київ</h2>
-      <p>СТО АвтоСтоп — це сучасний автосервіс повного циклу в Києві, де дбають не лише про автомобілі, а й про безпеку їх власників. Працюємо з легковими авто і комерційним транспортом. Ми надаємо повний комплекс послуг з ремонту та обслуговування авто — від заміни оливи і фільтрів до складного ремонту двигуна чи електрики. Сучасне обладнання та запчастини від перевірених постачальників гарантують якісний ремонт і вашу впевненість на дорозі. Всі роботи виконуються за офіційними стандартами виробників. А наш центр кузовного ремонту легко відновить авто з Америки або відполірує кузов. На автосервісі працює шиномонтаж зі зберіганням шин, комплексна мийка і детейлінг.</p>
-      <h3>Найближчий автосервіс на Кільцевій</h3>
-      <p>Мережа СТО АвтоСтоп має зручне розташування: обидві філії знаходяться на Кільцевій дорозі. Вам близько приїхати із Солом’янського і Голосіївського районів Києва, а також із Борщагівки і Вишневого. Також до нас швидко дістатися з передмістя Києва.</p>
-      <ul><li>Філія в Південній Борщагівці — вул. Зодчих, 5а.</li><li>Філія в районі Жуляни — вул. Садова, 56. Тут є кузовний ремонт, власний детейлінг-центр і шиномонтаж — зважайте на це при виборі автосервісу.</li></ul>
-      <h3>Чому обирають СТО АвтоСтоп</h3>
-      <p>Ми працюємо з 2014 року як мультибрендовий автосервіс і за цей час стали надійним партнером для тисяч водіїв у Києві. Наша команда постійно вдосконалює навички та розширює перелік послуг, щоб ви могли отримати все необхідне для вашого авто в одному місці.</p>
-      <p>Наші переваги — професійний підхід та прозорість у роботі. Ми завжди відкрито озвучуємо вартість до початку ремонту, пояснюємо зрозумілою мовою та залишаємо за клієнтом право вибору. У нас є зручна парковка і комфортна зона очікування з кавою та Wi-Fi — ви можете спокійно відпочивати, поки ваше авто в надійних руках.</p>
-      <p>Щоб записатися на автосервіс, залиште заявку на сайті або зателефонуйте.</p>
-    </div>
-  </div>
-</section>`;
+${ctaBand()}`;
   write('', {
     title: 'СТО АвтоСтоп Київ — автосервіс повного циклу на Кільцевій',
     description: home.metaDesc,
@@ -438,7 +422,12 @@ ${pageHero({ crumbs: bc.html, eyebrow: 'Центр кузовного ремон
   <div>
     <p class="eyebrow"><span class="slashes"></span>Для авто з США і страхових випадків</p>
     <h2>Відновлення авто з Америки</h2>
-    <p class="muted">Центр кузовного ремонту відновить авто з Америки або відполірує кузов. Для авто із США є можливість замовляти оригінальні деталі із заводів Європи або США. Співпрацюємо зі страховими компаніями, а виробничі приміщення вміщують габаритні транспортні засоби.</p>
+    <ul class="checks">
+      <li>Відновлення авто з Америки і полірування кузова</li>
+      <li>Оригінальні деталі із заводів Європи або США</li>
+      <li>Співпраця зі страховими компаніями</li>
+      <li>Приміщення для габаритного транспорту</li>
+    </ul>
     <div class="btn-row"><button class="btn" type="button" data-book data-service="Кузовний ремонт" data-branch="Жуляни">Записатися на огляд ${icon('arrow', 'ico--arrow')}</button><a class="btn btn--ghost" href="tel:${D.phones.body.tel}">${icon('phone')} ${D.phones.body.display}</a></div>
   </div>
 </div></section>
@@ -459,7 +448,7 @@ function servicePage(s) {
   const bc = breadcrumbs(crumbsArr);
   const heroImg = (p.gallery || []).find(hasImg) || s.cat.image;
   const isTesla = s.slug === 'tehnichne-obslugovuvannya-ta-remont-tesla';
-  const bodyHtml = rewriteLinks(p.body, KNOWN);
+  const ux = structurize(p.body, { service: s.title });
   const siblings = s.cat.services.map(([x]) => svc[x]).filter((x) => x.slug !== s.slug && x.slug !== s.parent);
   const children = Object.values(svc).filter((x) => x.parent === s.slug);
   const related = [...children.map((x) => ({ slug: x.slug, title: x.title, from: x.from })),
@@ -476,18 +465,19 @@ ${pageHero({ crumbs: bc.html, eyebrow: s.cat.title, h1: esc(s.title), lead: esc(
     <div>
       ${p.prices.map((g, i) => `<div class="ptable-wrap ${reveal()}"><div class="ptable-head"><h2>${esc(sentence(g.title) || 'Ціни на ' + s.title.toLowerCase())}</h2><a class="link-arrow" href="${u('price')}">Повний прайс ${icon('arrow')}</a></div>${priceTable(g, { limit: 12, caption: s.title })}<p class="ptable-note">Ціни на роботи вказані «від» у гривнях. Точну вартість для вашого авто менеджер озвучить до початку робіт.</p></div>`).join('')}
       ${noPriceNote}
-      <article class="prose" data-collapsible>${bodyHtml}</article>
+      <div class="uxwrap">${ux.html}</div>
       ${teslaContacts}
     </div>
     ${sidebar(s.title)}
   </div>
 </section>
-${p.gallery.length ? `<section class="white"><div class="container">${gallery(p.gallery, 'Фото робіт', s.title)}</div></section>` : ''}
+${p.gallery.filter((g) => g !== heroImg && hasImg(g)).length > 1 ? `<section class="white"><div class="container">${gallery(p.gallery.filter((g) => g !== heroImg), 'Фото робіт', s.title)}</div></section>` : ''}
 ${related.length ? `<section class="section--tight light"><div class="container"><div class="shead"><h2>${esc(p.relatedTitle ? sentence(p.relatedTitle) : 'Пов’язані роботи')}</h2></div><ul class="links-grid">${related.map((r) => `<li><a href="${u(r.slug)}">${esc(r.title)} ${r.from ? `<small>від ${fmtNum(r.from)} грн</small>` : icon('arrow')}</a></li>`).join('')}</ul></div></section>` : ''}
 ${siblings.length ? `<section class="section white"><div class="container"><div class="shead"><div><p class="eyebrow"><span class="slashes"></span>${esc(s.cat.title)}</p><h2>Інші послуги напряму</h2></div><a class="link-arrow" href="${u('poslugi')}">Усі послуги ${icon('arrow')}</a></div>${srows(siblings, { numbered: false })}</div></section>` : ''}
+${ux.faq.length ? faqSection(ux.faq, 'Часті запитання: ' + s.title.toLowerCase()) : ''}
 ${ctaBand({ title: `Запис: ${s.title.toLowerCase().startsWith('tesla') ? s.title : s.title.charAt(0).toLowerCase() + s.title.slice(1)}`, service: s.title })}`;
   const serviceLD = { '@context': 'https://schema.org', '@type': 'Service', name: s.title, serviceType: s.title, description: p.metaDesc || s.desc, areaServed: 'Київ', provider: { '@id': D.SITE_URL + '/#organization' }, ...(s.from ? { offers: { '@type': 'Offer', priceCurrency: 'UAH', price: s.from, priceSpecification: { '@type': 'PriceSpecification', minPrice: s.from, priceCurrency: 'UAH' } } } : {}) };
-  write(s.slug, { title: metaTitle(p, s.title), description: p.metaDesc || s.desc, ogImage: heroImg, active: isTesla ? s.slug : 'poslugi', priority: s.sub ? 0.7 : 0.8, jsonld: [bc.ld, serviceLD] }, body);
+  write(s.slug, { title: metaTitle(p, s.title), description: p.metaDesc || s.desc, ogImage: heroImg, active: isTesla ? s.slug : 'poslugi', priority: s.sub ? 0.7 : 0.8, jsonld: [bc.ld, serviceLD, ...(ux.faq.length ? [faqLD(ux.faq)] : [])] }, body);
 }
 
 // ============================================================ OPERATION (micro) PAGE
@@ -498,18 +488,20 @@ function opPage(o) {
   let price = priceIndex.get(norm(o.title));
   if (!price) for (const [k, v] of priceIndex) if (k.startsWith(norm(o.title)) || norm(o.title).startsWith(k) && k.length > 12) { price = v; break; }
   const siblings = Object.values(ops).filter((x) => x.parent === o.parent && x.slug !== o.slug).slice(0, 12);
+  const ux = structurize(p.body, { service: o.title });
   const body = `
 ${pageHero({ crumbs: bc.html, eyebrow: parent.title, h1: esc(o.title), lead: '', simple: true, service: o.title, chips: price ? [`Вартість роботи від ${esc(fmtPrice(price))}`] : ['Ціна — до початку робіт'] })}
 <section class="section light"><div class="container layout">
   <div>
     ${price ? `<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:40px;border-left:4px solid var(--yellow)"><div><div class="muted" style="font-size:.85rem">Вартість роботи</div><div style="font-family:var(--font-display);font-size:1.6rem;font-weight:700">від ${esc(fmtPrice(price))}</div></div><button class="btn btn--sm" type="button" data-book data-service="${attr(o.title)}">Записатися</button></div>` : ''}
-    <article class="prose">${rewriteLinks(p.body, KNOWN)}</article>
+    <div class="uxwrap">${ux.html}</div>
     ${p.gallery.length ? gallery(p.gallery, 'Фото', o.title) : ''}
     <p style="margin-top:32px"><a class="link-arrow" href="${u(parent.slug)}">${esc(parent.title)}: усі роботи і ціни ${icon('arrow')}</a></p>
   </div>
   ${sidebar(o.title)}
 </div></section>
 ${siblings.length ? `<section class="section--tight white"><div class="container"><div class="shead"><h2>Інші роботи: ${esc(parent.title.toLowerCase())}</h2></div><ul class="links-grid">${siblings.map((r) => `<li><a href="${u(r.slug)}">${esc(r.title)} ${icon('arrow')}</a></li>`).join('')}</ul></div></section>` : ''}
+${ux.faq.length ? faqSection(ux.faq, 'Часті запитання') : ''}
 ${ctaBand({ service: o.title })}`;
   write(o.slug, { title: metaTitle(p, o.title), description: p.metaDesc || clip(strip(p.body), 155), active: 'poslugi', priority: 0.5, jsonld: [bc.ld] }, body);
 }
@@ -569,7 +561,23 @@ ${pageHero({ crumbs: bc.html, eyebrow: 'Про компанію', h1: 'Мере�
   <ol class="timeline">${timeline.map(([y, t], i) => `<li class="${reveal(i % 4)}"><b>${y}</b><p>${esc(t)}</p></li>`).join('')}</ol>
 </div></section>
 <section class="section white"><div class="container layout">
-  <article class="prose">${rewriteLinks(p.body, KNOWN)}</article>
+  <div class="uxwrap">
+    <section class="ux"><h2 class="ux__title">Кого обслуговуємо</h2><div class="ux-cards ux-cards--3">${[
+      ['Приватні авто', 'Мультибрендовий сервіс: легкові авто будь-яких марок.'],
+      ['Автопарки компаній', 'Договори на обслуговування з великими комерційними автопарками.'],
+      ['Авто зі США', 'Співпраця з компаніями з пригону авто із США.'],
+    ].map(([t, d]) => `<div class="ux-card"><h3>${t}</h3><p>${d}</p></div>`).join('')}</div></section>
+    <section class="ux"><h2 class="ux__title">Як ми працюємо</h2><ul class="ux-checks">${[
+      ['Повний цикл робіт', 'Діагностика, ремонт, кузов, фарбування, мийка і шиномонтаж.'],
+      ['Прозоре ціноутворення', 'Вартість озвучуємо до початку ремонту.'],
+      ['Гарантія', 'На запасні частини і їх встановлення.'],
+      ['Власний склад запчастин', 'Пришвидшує ремонт і видачу авто.'],
+      ['Кваліфіковані майстри', 'Постійно проходять курси підвищення кваліфікації.'],
+      ['Сучасне обладнання', 'Andrmax, Launch, Hofmann, Trommelberg.'],
+      ['Зв’язок з керівником', 'Будь-яке питання можна обговорити напряму з керівником компанії.'],
+      ['Фізичні та юридичні особи', 'Працюємо з приватними клієнтами і компаніями.'],
+    ].map(([t, d]) => `<li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><b>${t}</b><small>${d}</small></span></li>`).join('')}</ul></section>
+  </div>
   ${sidebar('')}
 </div></section>
 ${p.gallery.length ? `<section class="light"><div class="container">${gallery(p.gallery, 'Наш автосервіс', 'Автосервіс АвтоСтоп')}</div></section>` : ''}
@@ -612,9 +620,9 @@ function corporatePage() {
   const bc = breadcrumbs([['Корпоративним клієнтам', null]]);
   const C = D.corporate;
   const body = `
-${pageHero({ crumbs: bc.html, eyebrow: 'Для бізнесу', h1: 'Обслуговування автопарків і корпоративних авто', lead: esc(C.lead), media: 'avtostop-avtoservice-5-scaled', mediaAlt: 'Сервісна зона АвтоСтоп', chips: ['Окремий менеджер', 'Безготівковий розрахунок', 'Відтермінування до 2 тижнів'], service: 'Обслуговування автопарку' })}
+${pageHero({ crumbs: bc.html, eyebrow: 'Для бізнесу', h1: 'Обслуговування автопарків і корпоративних авто', lead: 'Легкові авто, мікроавтобуси і вантажні до 3,5 т. Окремий менеджер, безготівковий розрахунок і відтермінування оплати до двох тижнів.', media: 'avtostop-avtoservice-5-scaled', mediaAlt: 'Сервісна зона АвтоСтоп', chips: ['Окремий менеджер', 'Безготівковий розрахунок', 'Відтермінування до 2 тижнів'], service: 'Обслуговування автопарку' })}
 <section class="section light"><div class="container split" style="align-items:start">
-  <div><p class="eyebrow"><span class="slashes"></span>Що пропонуємо</p><h2>Послуги для компаній</h2><ul class="checks">${C.services.map((s) => `<li>${esc(s)}</li>`).join('')}</ul><p class="muted">${esc(C.note)}</p><p><b>${esc(C.partners)}</b></p></div>
+  <div><p class="eyebrow"><span class="slashes"></span>Що пропонуємо</p><h2>Послуги для компаній</h2><ul class="checks">${C.services.map((s) => `<li>${esc(s)}</li>`).join('')}</ul><p class="stat-inline"><b>10+</b><span>компаній уже стали нашими партнерами</span></p><ul class="ux-checks ux-checks--1" style="margin-top:24px">${[['Габаритний транспорт', 'Виробничі приміщення вміщують габаритні авто для кузовного ремонту.'], ['Бензинові й дизельні двигуни', 'Великий досвід майстрів — авто менше простоюють.'], ['Деталі для авто зі США', 'Оригінальні запчастини із заводів Європи або США.']].map(([t, d]) => `<li>${icon('check')}<span><b>${t}</b><small>${d}</small></span></li>`).join('')}</ul></div>
   <div><p class="eyebrow"><span class="slashes"></span>Умови співпраці</p><h2>Зручно для бухгалтерії і логістики</h2><div class="terms" style="grid-template-columns:1fr">${C.terms.map((t) => `<div class="term"><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p></div>`).join('')}</div></div>
 </div></section>
 ${ctaBand({ title: 'Обговоримо обслуговування вашого автопарку', text: 'Залиште контакти — менеджер зв’яжеться з вами, щоб обговорити умови співпраці.', service: 'Обслуговування автопарку' })}

@@ -626,6 +626,50 @@ body.is-locked{overflow:hidden}
   .phone-cards{grid-template-columns:1fr}
 }
 
+.amen{list-style:none;margin:0 0 28px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.amen li{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-size:.9rem;color:#E8E5DF}
+.amen .ico{width:18px;height:18px;color:var(--yellow)}
+.stat-inline{display:flex;align-items:center;gap:14px;margin:0 0 24px}
+.stat-inline b{font-family:var(--font-display);font-size:2.4rem;line-height:1;color:var(--ink)}
+.stat-inline span{max-width:18ch;color:var(--ink-500);font-weight:600;line-height:1.35}
+.on-dark .stat-inline b,.dark .stat-inline b{color:var(--yellow)}
+.ux-checks--1{grid-template-columns:1fr}
+/* ------------------------------------------------------------ structured service content (instead of long copy) */
+.uxwrap{display:grid;gap:clamp(36px,4vw,52px)}
+.uxwrap:empty{display:none}
+.ux__title{font-size:clamp(1.3rem,1.1rem + .7vw,1.7rem);margin:0 0 18px;max-width:30ch}
+.ux__h{font-size:1.05rem;margin:0 0 14px;color:var(--ink-600);font-family:var(--font-body);font-weight:700}
+.ux__title + .ux__h{margin-top:-6px}
+.ux__lead{margin:0;color:var(--ink-500);max-width:62ch}
+.ux-checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ux-checks li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;background:var(--white);padding:16px 18px;border-radius:var(--radius);box-shadow:var(--shadow-1)}
+.ux-checks .ico{width:28px;height:28px;padding:6px;background:var(--yellow);color:var(--ink);border-radius:4px;stroke-width:3}
+.ux-checks b{display:block;font-weight:700;line-height:1.35}
+.ux-checks small{display:block;color:var(--ink-500);font-size:.9rem;line-height:1.5;margin-top:3px}
+.ux-checks b + small{margin-top:4px}
+.ux-checks li span:not(:has(b)) small{color:var(--ink);font-size:.98rem;margin-top:3px}
+.ux-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:10px;counter-reset:ux}
+.ux-steps li{counter-increment:ux;position:relative;background:var(--ink-800);color:#F3F1EC;padding:52px 18px 18px;border-radius:var(--radius);font-size:.95rem;line-height:1.45}
+.ux-steps li::before{content:counter(ux,decimal-leading-zero);position:absolute;top:16px;left:18px;font-family:var(--font-display);font-weight:700;color:var(--yellow);font-size:1.05rem}
+.ux-steps b{display:block;color:#fff;margin-bottom:4px}
+.ux-warn{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ux-warn li{display:flex;align-items:flex-start;gap:10px;background:var(--white);padding:11px 16px 11px 12px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--paper-2);font-size:.95rem;line-height:1.4;max-width:100%}
+.ux-warn li:has(b){border-radius:var(--radius);flex:1 1 100%}
+.ux-warn .ico{flex:none;width:20px;height:20px;color:#B3161C}
+.ux-warn b{font-weight:700}
+.ux-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ux-cards--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ux-card{position:relative;background:var(--white);border-radius:var(--radius);padding:22px 22px 20px;box-shadow:var(--shadow-1);border-top:3px solid var(--yellow)}
+.ux-card__n{display:block;font-family:var(--font-display);font-weight:700;font-size:.85rem;color:var(--ink-400);margin-bottom:8px}
+.ux-card h3{font-size:1.05rem;margin:0 0 8px;line-height:1.3}
+.ux-card p{margin:0;color:var(--ink-500);font-size:.93rem;line-height:1.55}
+@media (max-width:640px){
+  .ux-checks,.ux-cards,.ux-cards--3{grid-template-columns:1fr}
+  .ux-steps{grid-template-columns:1fr;gap:8px}
+  .ux-steps li{padding:14px 14px 14px 54px;min-height:50px}
+  .ux-steps li::before{top:14px;left:16px}
+}
+
 /* ------------------------------------------------------------ reveal animation */
 @media (prefers-reduced-motion:no-preference){
   .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
