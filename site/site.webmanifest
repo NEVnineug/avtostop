@@ -1,0 +1,13 @@
+{
+  "name": "СТО АвтоСтоп — автосервіс повного циклу",
+  "short_name": "АвтоСтоп",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#171415",
+  "theme_color": "#171415",
+  "lang": "uk",
+  "icons": [
+    { "src": "/assets/brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/brand/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

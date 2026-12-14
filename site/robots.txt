@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /thank-you/
+Disallow: /send.php
+
+Sitemap: https://avtostop.net.ua/sitemap.xml

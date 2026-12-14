@@ -1,0 +1,13 @@
+{
+  "name": "avtostop-site",
+  "private": true,
+  "description": "Статичний сайт СТО АвтоСтоп (avtostop.net.ua)",
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "serve": "php -S 127.0.0.1:8080 -t site"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

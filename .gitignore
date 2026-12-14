@@ -1,0 +1,7 @@
+# private form credentials (Telegram token etc.)
+send-config.php
+site/send-config.php
+
+node_modules/
+.DS_Store
+*.log
