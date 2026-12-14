@@ -226,7 +226,7 @@ function write(slug, page, body) {
   fs.writeFileSync(file, html);
   if (!page.noindex && !page.redirect) written.push({ slug, priority: page.priority || 0.6 });
 }
-const metaTitle = (p, fallback) => ((p?.metaTitle || '').replace(/\s*\|\s*Avtostop\s*$/i, '').trim() || fallback) + ' | СТО АвтоСтоп Київ';
+const metaTitle = (p, fallback) => { const t = (p?.metaTitle || '').replace(/\s*\|\s*Avtostop\s*$/i, '').trim() || fallback; return /автостоп|avtostop/i.test(t) ? t : t + ' | СТО АвтоСтоп Київ'; };
 
 // ============================================================ HOME
 function homePage() {
